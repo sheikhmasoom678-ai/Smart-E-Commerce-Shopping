@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AUREVEI SmartStore — Luxury &amp; Smart Marketplace</title>
+  <meta name="description" content="AUREVEI SmartStore: Modern luxury fashion, footwear, accessories, and smart tech with AI Shopping Concierge, Smart Size Advisor, and instant checkout." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar" role="region" aria-label="Promotions">
+    <div class="container announcement-inner">
+      <span>✨ <strong>FLASH DEAL LIVE:</strong> Extra 20% off with code <code>WELCOME20</code> or 10% off with <code>SMART10</code></span>
+      <span class="divider-dot" aria-hidden="true">•</span>
+      <span>🚚 Free Express Shipping on orders above ₹2,999</span>
+    </div>
+  </div>
+
+  <!-- Sticky Glassmorphic Navbar -->
+  <header class="navbar" id="mainNavbar">
+    <div class="container navbar-inner">
+      <div class="nav-left">
+        <button class="icon-btn mobile-only" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <a href="#top" class="brand-logo" aria-label="AUREVEI SmartStore Home">
+          <span class="brand-mark">A</span>
+          <span class="brand-text">
+            <strong>AUREVEI</strong>
+            <small>SmartStore</small>
+          </span>
+        </a>
+        <nav class="nav-links desktop-only" aria-label="Product Categories">
+          <button class="nav-cat-btn active" data-category="All">All</button>
+          <button class="nav-cat-btn" data-category="Men">Men</button>
+          <button class="nav-cat-btn" data-category="Women">Women</button>
+          <button class="nav-cat-btn" data-category="Footwear">Footwear</button>
+          <button class="nav-cat-btn" data-category="Accessories">Accessories</button>
+          <button class="nav-cat-btn" data-category="Smart Tech">Smart Tech</button>
+        </nav>
+      </div>
+
+      <!-- Smart Instant Search & Voice Search -->
+      <div class="search-wrapper" id="searchWrapper">
+        <div class="search-input-box">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="searchInput" placeholder="Search luxury jackets, smartwatches, sneakers..." autocomplete="off" aria-label="Search products" />
+          <button class="search-action-btn hidden" id="clearSearchBtn" type="button" aria-label="Clear search">✕</button>
+          <button class="search-action-btn voice-btn" id="voiceSearchBtn" type="button" aria-label="Voice search" title="Voice Search">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          </button>
+        </div>
+        <div class="search-dropdown hidden" id="searchDropdown" role="listbox" aria-label="Search suggestions"></div>
+      </div>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggleBtn" type="button" aria-label="Toggle dark or light theme" title="Toggle Theme">
+          <svg class="sun-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="moon-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <button class="nav-pill-btn desktop-only" id="adminBtn" type="button" title="Seller / Admin Panel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span>Admin Panel</span>
+        </button>
+
+        <button class="nav-pill-btn" id="accountBtn" type="button" aria-label="Account and Orders">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span class="desktop-only" id="accountBtnLabel">Sign In</span>
+        </button>
+
+        <button class="icon-btn badge-btn" id="wishlistBtn" type="button" aria-label="Open Wishlist">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="badge" id="wishlistBadge">0</span>
+        </button>
+
+        <button class="icon-btn badge-btn cart-trigger" id="cartBtn" type="button" aria-label="Open Shopping Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="badge" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="drawer-overlay hidden" id="mobileDrawerOverlay"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <div class="mobile-drawer-header">
+      <div class="brand-logo">
+        <span class="brand-mark">A</span>
+        <span class="brand-text"><strong>AUREVEI</strong><small>SmartStore</small></span>
+      </div>
+      <button class="icon-btn" id="closeMobileDrawerBtn" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <div class="mobile-drawer-body">
+      <p class="drawer-label">Categories</p>
+      <div class="mobile-cat-list">
+        <button class="mobile-cat-btn active" data-category="All">All Products</button>
+        <button class="mobile-cat-btn" data-category="Men">Men's Luxury</button>
+        <button class="mobile-cat-btn" data-category="Women">Women's Edit</button>
+        <button class="mobile-cat-btn" data-category="Footwear">Footwear</button>
+        <button class="mobile-cat-btn" data-category="Accessories">Accessories</button>
+        <button class="mobile-cat-btn" data-category="Smart Tech">Smart Tech</button>
+      </div>
+      <hr class="drawer-sep" />
+      <button class="btn btn-outline btn-full" id="mobileAdminBtn" type="button">Seller / Admin Panel</button>
+      <button class="btn btn-primary btn-full" id="mobileOrdersBtn" type="button">My Account &amp; Orders</button>
+    </div>
+  </aside>
+
+  <main id="top">
+    <!-- Bento-Grid Promotional Hero Section -->
+    <section class="hero-section container" id="heroSection">
+      <div class="bento-grid">
+        <!-- Main Feature Banner -->
+        <article class="bento-card bento-main">
+          <div class="bento-content">
+            <span class="eyebrow-pill">AUREVEI CURATED EDITION 2026</span>
+            <h1>Intelligent Luxury.<br />Effortless Everyday Style.</h1>
+            <p>Discover precision-tailored essentials, handcrafted accessories, and next-gen wearables — backed by our AI Fit Advisor and instant concierge.</p>
+            <div class="hero-cta-group">
+              <a href="#catalogSection" class="btn btn-primary">Explore Collection</a>
+              <button class="btn btn-glass" id="heroOpenChatBtn" type="button">✨ Ask AI Concierge</button>
+            </div>
+            <div class="hero-stats">
+              <div><strong>4.9★</strong><span>Avg Rating</span></div>
+              <div><strong>15% Off</strong><span>Smart Bundles</span></div>
+              <div><strong>24h</strong><span>Express Dispatch</span></div>
+            </div>
+          </div>
+          <div class="bento-visual">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=80" alt="Luxury curated fashion collection" loading="eager" onerror="this.onerror=null;this.src=window.AUREVEI_FALLBACK_SVG('Luxury Collection');" />
+          </div>
+        </article>
+
+        <!-- Flash Sale Countdown Card -->
+        <article class="bento-card bento-flash">
+          <div class="flash-badge">⚡ FLASH SALE LIVE</div>
+          <h2>Midnight Luxury Drop</h2>
+          <p>Up to 35% off flagship outerwear, sneakers &amp; smart audio.</p>
+          <div class="countdown-grid" aria-label="Flash sale countdown">
+            <div class="cd-box"><span id="flashHours">04</span><small>HRS</small></div>
+            <div class="cd-sep">:</div>
+            <div class="cd-box"><span id="flashMinutes">42</span><small>MIN</small></div>
+            <div class="cd-sep">:</div>
+            <div class="cd-box"><span id="flashSeconds">19</span><small>SEC</small></div>
+          </div>
+          <button class="btn btn-light btn-sm" id="shopFlashBtn" type="button">Shop Flash Deals →</button>
+        </article>
+
+        <!-- Smart Tech & AI Fit Card -->
+        <article class="bento-card bento-smart">
+          <div class="smart-tag">🤖 AI FIT &amp; BUNDLES</div>
+          <h3>Zero Guesswork Sizing</h3>
+          <p>Use our built-in Size &amp; Fit Advisor on any product, or save 15% with Smart Bundles.</p>
+          <button class="btn btn-outline-light btn-sm" id="heroSmartTechBtn" type="button">Browse Smart Tech →</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Storefront Catalog Section -->
+    <section class="catalog-section container" id="catalogSection">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">CURATED MARKETPLACE</span>
+          <h2>Shop the Collection</h2>
+        </div>
+        <div class="results-meta">
+          <span id="resultsCount">Showing 12 products</span>
+        </div>
+      </div>
+
+      <!-- Category Pills -->
+      <div class="category-pills" id="categoryPills" role="tablist" aria-label="Filter by category">
+        <button class="cat-pill active" data-category="All" role="tab">All</button>
+        <button class="cat-pill" data-category="Men" role="tab">Men</button>
+        <button class="cat-pill" data-category="Women" role="tab">Women</button>
+        <button class="cat-pill" data-category="Footwear" role="tab">Footwear</button>
+        <button class="cat-pill" data-category="Accessories" role="tab">Accessories</button>
+        <button class="cat-pill" data-category="Smart Tech" role="tab">Smart Tech</button>
+      </div>
+
+      <!-- Advanced Filter & Sort Bar -->
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label for="priceRange">Max Price: <strong id="priceRangeVal">₹25,000</strong></label>
+          <input type="range" id="priceRange" min="1000" max="25000" step="500" value="25000" />
+        </div>
+
+        <div class="filter-group">
+          <label for="ratingFilter">Min Rating</label>
+          <select id="ratingFilter">
+            <option value="0">All Ratings</option>
+            <option value="4">4.0★ &amp; up</option>
+            <option value="4.5">4.5★ &amp; up</option>
+            <option value="4.8">4.8★ &amp; up</option>
+          </select>
+        </div>
+
+        <div class="filter-group toggle-group">
+          <label class="switch-label" for="hideOutOfStock">
+            <input type="checkbox" id="hideOutOfStock" />
+            <span>Hide Out-of-Stock</span>
+          </label>
+        </div>
+
+        <div class="filter-group">
+          <label for="sortSelect">Sort By</label>
+          <select id="sortSelect">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating-desc">Top Rated</option>
+            <option value="newest">Newest Arrivals</option>
+          </select>
+        </div>
+
+        <button class="btn btn-ghost btn-sm" id="resetFiltersBtn" type="button">Reset Filters</button>
+      </div>
+
+      <!-- Product Grid -->
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <!-- Value Proposition Strip -->
+    <section class="features-strip container" aria-label="Store Guarantees">
+      <div class="feature-item">
+        <span class="feature-icon">🤖</span>
+        <div>
+          <h4>AI Size &amp; Fit Advisor</h4>
+          <p>Personalized XS–XXL recommendations based on your height &amp; fit preference.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">⚡</span>
+        <div>
+          <h4>Smart Bundle Savings</h4>
+          <p>Save an instant 15% when pairing recommended essentials together.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">🔒</span>
+        <div>
+          <h4>Instant UPI &amp; Card Pay</h4>
+          <p>Seamless 3-step checkout with printable digital GST invoices.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">↩️</span>
+        <div>
+          <h4>30-Day Effortless Returns</h4>
+          <p>Complimentary doorstep pickup and instant store credit or refund.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand-logo">
+          <span class="brand-mark">A</span>
+          <span class="brand-text"><strong>AUREVEI</strong><small>SmartStore</small></span>
+        </div>
+        <p class="footer-desc">Modern luxury &amp; smart commerce built with pure HTML5, CSS3, and Vanilla JavaScript. Ready for GitHub Pages.</p>
+      </div>
+      <div>
+        <h5>Shop</h5>
+        <ul>
+          <li><a href="#catalogSection" data-footer-cat="Men">Men's Collection</a></li>
+          <li><a href="#catalogSection" data-footer-cat="Women">Women's Edit</a></li>
+          <li><a href="#catalogSection" data-footer-cat="Footwear">Footwear</a></li>
+          <li><a href="#catalogSection" data-footer-cat="Smart Tech">Smart Tech</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Promo Codes</h5>
+        <ul>
+          <li><code>SMART10</code> — 10% Off Storewide</li>
+          <li><code>WELCOME20</code> — 20% Off New Orders</li>
+          <li>Bundle Deal — Auto 15% Off</li>
+        </ul>
+      </div>
+      <div>
+        <h5>Evaluator Access</h5>
+        <ul>
+          <li><button class="link-btn" id="footerAdminBtn" type="button">Open Admin Panel (PIN: admin123)</button></li>
+          <li><button class="link-btn" id="footerAccountBtn" type="button">Demo Customer Login</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 AUREVEI SmartStore. All rights reserved.</span>
+      <span>100% Client-Side • LocalStorage Persisted</span>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile Checkout Bar -->
+  <div class="mobile-sticky-bar hidden" id="mobileStickyBar">
+    <div>
+      <strong id="mobileBarCount">0 items</strong>
+      <span id="mobileBarTotal">₹0</span>
+    </div>
+    <button class="btn btn-primary btn-sm" id="mobileBarCartBtn" type="button">View Cart &amp; Checkout</button>
+  </div>
+
+  <!-- Slide-Over Overlay -->
+  <div class="drawer-overlay hidden" id="sideDrawerOverlay"></div>
+
+  <!-- Slide-Over Shopping Cart Drawer -->
+  <aside class="side-drawer" id="cartDrawer" aria-label="Shopping Cart">
+    <div class="drawer-header">
+      <h3>Your Shopping Bag <span class="count-pill" id="cartDrawerCount">0</span></h3>
+      <button class="icon-btn" id="closeCartBtn" type="button" aria-label="Close Cart">✕</button>
+    </div>
+
+    <div class="shipping-meter">
+      <p id="shippingProgressText">Add <strong>₹2,999</strong> more for Free Express Shipping</p>
+      <div class="progress-track">
+        <div class="progress-fill" id="shippingProgressFill" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div class="drawer-body" id="cartItemsList"></div>
+
+    <!-- Smart Bundle Recommender inside Cart -->
+    <div class="cart-bundle-box hidden" id="cartBundleSection"></div>
+
+    <div class="drawer-footer">
+      <div class="promo-row">
+        <input type="text" id="promoInput" placeholder="Promo code (SMART10 or WELCOME20)" aria-label="Promo code" />
+        <button class="btn btn-outline btn-sm" id="applyPromoBtn" type="button">Apply</button>
+      </div>
+      <div class="promo-status hidden" id="promoStatus"></div>
+
+      <div class="cart-summary">
+        <div class="summary-line"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+        <div class="summary-line discount hidden" id="bundleDiscountRow"><span>Bundle Savings (15%)</span><span id="cartBundleDiscount">-₹0</span></div>
+        <div class="summary-line discount hidden" id="promoDiscountRow"><span>Promo Discount</span><span id="cartPromoDiscount">-₹0</span></div>
+        <div class="summary-line"><span>Shipping</span><span id="cartShipping">₹149</span></div>
+        <div class="summary-line"><span>Estimated GST (12%)</span><span id="cartTax">₹0</span></div>
+        <div class="summary-line total"><span>Total</span><span id="cartTotal">₹0</span></div>
+      </div>
+      <button class="btn btn-primary btn-full" id="checkoutBtn" type="button">Proceed to Checkout →</button>
+    </div>
+  </aside>
+
+  <!-- Slide-Over Wishlist Drawer -->
+  <aside class="side-drawer" id="wishlistDrawer" aria-label="Wishlist">
+    <div class="drawer-header">
+      <h3>Saved Wishlist <span class="count-pill" id="wishlistDrawerCount">0</span></h3>
+      <button class="icon-btn" id="closeWishlistBtn" type="button" aria-label="Close Wishlist">✕</button>
+    </div>
+    <div class="drawer-body" id="wishlistItemsList"></div>
+  </aside>
+
+  <!-- Product Quick-View Modal -->
+  <div class="modal-backdrop hidden" id="productModal" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
+    <div class="modal-dialog modal-xl">
+      <button class="modal-close" id="closeProductModalBtn" type="button" aria-label="Close product details">✕</button>
+      <div class="qv-layout">
+        <!-- Left: Gallery -->
+        <div class="qv-gallery">
+          <div class="qv-main-img-wrap">
+            <img id="qvMainImg" src="" alt="" />
+            <span class="qv-badge hidden" id="qvBadge"></span>
+          </div>
+          <div class="qv-thumbs" id="qvThumbs"></div>
+        </div>
+
+        <!-- Right: Details -->
+        <div class="qv-details">
+          <div class="qv-meta-top">
+            <span class="cat-tag" id="qvCategory">Category</span>
+            <span class="rating-pill" id="qvRating">★ 4.8 (120)</span>
+          </div>
+          <h2 id="qvTitle">Product Name</h2>
+          <div class="qv-price-row">
+            <span class="price-now" id="qvPrice">₹0</span>
+            <span class="price-old" id="qvOriginalPrice"></span>
+            <span class="discount-tag" id="qvDiscountTag"></span>
+          </div>
+
+          <div class="scarcity-box" id="qvScarcityBox"></div>
+
+          <p class="qv-desc" id="qvDescription"></p>
+
+          <!-- Color Swatches -->
+          <div class="variant-block">
+            <label>Color: <strong id="qvSelectedColor"></strong></label>
+            <div class="swatch-row" id="qvColors"></div>
+          </div>
+
+          <!-- Size Pills + Smart Size Advisor -->
+          <div class="variant-block">
+            <div class="size-header-row">
+              <label>Size: <strong id="qvSelectedSize"></strong></label>
+              <button class="link-btn" id="toggleSizeAdvisorBtn" type="button">📏 Find My Size (AI Fit)</button>
+            </div>
+            <div class="size-pills" id="qvSizes"></div>
+
+            <!-- Interactive Smart Size & Fit Advisor -->
+            <div class="size-advisor-panel hidden" id="sizeAdvisorPanel">
+              <h5>Smart Size &amp; Fit Advisor</h5>
+              <div class="advisor-inputs">
+                <div>
+                  <label for="advisorHeight">Height (cm)</label>
+                  <input type="number" id="advisorHeight" value="175" min="140" max="210" />
+                </div>
+                <div>
+                  <label for="advisorWeight">Weight (kg)</label>
+                  <input type="number" id="advisorWeight" value="72" min="40" max="140" />
+                </div>
+                <div>
+                  <label for="advisorFit">Fit</label>
+                  <select id="advisorFit">
+                    <option value="slim">Slim</option>
+                    <option value="regular" selected>Regular</option>
+                    <option value="relaxed">Relaxed</option>
+                  </select>
+                </div>
+              </div>
+              <button class="btn btn-primary btn-sm" id="calcSizeBtn" type="button">Calculate &amp; Select Size</button>
+              <p class="advisor-result hidden" id="sizeAdvisorResult"></p>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="qv-actions">
+            <div class="qty-stepper">
+              <button type="button" id="qvQtyMinus" aria-label="Decrease quantity">−</button>
+              <span id="qvQtyVal">1</span>
+              <button type="button" id="qvQtyPlus" aria-label="Increase quantity">+</button>
+            </div>
+            <button class="btn btn-primary flex-1" id="qvAddToCartBtn" type="button">Add to Bag</button>
+            <button class="btn btn-dark" id="qvBuyNowBtn" type="button">Buy Now</button>
+            <button class="icon-btn wishlist-toggle-btn" id="qvWishlistBtn" type="button" aria-label="Toggle Wishlist">♡</button>
+          </div>
+
+          <!-- Frequently Bought Together Bundle -->
+          <div class="bundle-box hidden" id="qvBundleSection"></div>
+
+          <!-- Customer Reviews -->
+          <div class="qv-reviews-section">
+            <h4>Customer Reviews</h4>
+            <div id="qvReviews"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Account & Order History Modal -->
+  <div class="modal-backdrop hidden" id="accountModal" role="dialog" aria-modal="true" aria-label="Account and Orders">
+    <div class="modal-dialog modal-lg">
+      <button class="modal-close" id="closeAccountModalBtn" type="button" aria-label="Close account modal">✕</button>
+
+      <!-- Auth View -->
+      <div id="authView">
+        <div class="auth-header">
+          <h2>Welcome to AUREVEI</h2>
+          <p>Sign in to access saved addresses, order tracking, and faster checkout.</p>
+          <button class="btn btn-accent btn-sm" id="demoLoginBtn" type="button">⚡ One-Click Demo Customer Login</button>
+        </div>
+        <div class="tab-bar">
+          <button class="tab-btn active" id="tabSignIn" type="button">Sign In</button>
+          <button class="tab-btn" id="tabRegister" type="button">Create Account</button>
+        </div>
+
+        <form id="signInForm" class="auth-form">
+          <div class="form-field">
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" required placeholder="aarav@aurevei.com" />
+          </div>
+          <div class="form-field">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" required placeholder="••••••••" />
+          </div>
+          <button class="btn btn-primary btn-full" type="submit">Sign In</button>
+        </form>
+
+        <form id="registerForm" class="auth-form hidden">
+          <div class="form-field">
+            <label for="regName">Full Name</label>
+            <input type="text" id="regName" required placeholder="Aarav Mehta" />
+          </div>
+          <div class="form-field">
+            <label for="regEmail">Email Address</label>
+            <input type="email" id="regEmail" required placeholder="aarav@aurevei.com" />
+          </div>
+          <div class="form-field">
+            <label for="regPassword">Password</label>
+            <input type="password" id="regPassword" required minlength="4" placeholder="Create password" />
+          </div>
+          <button class="btn btn-primary btn-full" type="submit">Create Account</button>
+        </form>
+      </div>
+
+      <!-- Logged-in Profile & Orders View -->
+      <div id="profileView" class="hidden">
+        <div class="profile-top">
+          <div>
+            <h2 id="profileUserName">Customer</h2>
+            <p id="profileUserEmail"></p>
+          </div>
+          <button class="btn btn-outline btn-sm" id="logoutBtn" type="button">Sign Out</button>
+        </div>
+
+        <div class="tab-bar">
+          <button class="tab-btn active" id="tabMyOrders" type="button">My Orders</button>
+          <button class="tab-btn" id="tabSavedAddress" type="button">Saved Address</button>
+        </div>
+
+        <div id="myOrdersPanel"></div>
+
+        <form id="savedAddressForm" class="hidden address-form">
+          <div class="form-grid-2">
+            <div class="form-field"><label for="addrPhone">Phone</label><input type="tel" id="addrPhone" required /></div>
+            <div class="form-field"><label for="addrPin">PIN Code</label><input type="text" id="addrPin" required /></div>
+          </div>
+          <div class="form-field"><label for="addrStreet">Street Address</label><input type="text" id="addrStreet" required /></div>
+          <div class="form-grid-2">
+            <div class="form-field"><label for="addrCity">City</label><input type="text" id="addrCity" required /></div>
+            <div class="form-field"><label for="addrState">State</label><input type="text" id="addrState" required /></div>
+          </div>
+          <button class="btn btn-primary" type="submit">Save Delivery Address</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3-Step Checkout & Digital Invoice Modal -->
+  <div class="modal-backdrop hidden" id="checkoutModal" role="dialog" aria-modal="true" aria-label="Checkout">
+    <div class="modal-dialog modal-lg">
+      <button class="modal-close" id="closeCheckoutModalBtn" type="button" aria-label="Close checkout">✕</button>
+      <div class="checkout-stepper">
+        <div class="step-item active" data-step="1"><span>1</span> Shipping</div>
+        <div class="step-line"></div>
+        <div class="step-item" data-step="2"><span>2</span> Payment</div>
+        <div class="step-line"></div>
+        <div class="step-item" data-step="3"><span>3</span> Invoice</div>
+      </div>
+
+      <!-- Step 1: Shipping -->
+      <form id="checkoutStep1" class="checkout-step">
+        <h3>Shipping Details</h3>
+        <div class="form-grid-2">
+          <div class="form-field"><label for="coName">Full Name</label><input type="text" id="coName" required /></div>
+          <div class="form-field"><label for="coEmail">Email</label><input type="email" id="coEmail" required /></div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-field"><label for="coPhone">Mobile Number</label><input type="tel" id="coPhone" required placeholder="+91 98765 43210" /></div>
+          <div class="form-field"><label for="coPin">PIN Code</label><input type="text" id="coPin" required placeholder="600001" /></div>
+        </div>
+        <div class="form-field"><label for="coAddress">Street Address &amp; Landmark</label><input type="text" id="coAddress" required placeholder="42 Cathedral Road, Gopalapuram" /></div>
+        <div class="form-grid-2">
+          <div class="form-field"><label for="coCity">City</label><input type="text" id="coCity" required placeholder="Chennai" /></div>
+          <div class="form-field"><label for="coState">State</label><input type="text" id="coState" required placeholder="Tamil Nadu" /></div>
+        </div>
+        <div class="checkout-footer">
+          <span class="co-total-preview">Order Total: <strong id="coTotalStep1">₹0</strong></span>
+          <button class="btn btn-primary" type="submit">Continue to Payment →</button>
+        </div>
+      </form>
+
+      <!-- Step 2: Payment -->
+      <form id="checkoutStep2" class="checkout-step hidden">
+        <h3>Select Payment Method</h3>
+        <div class="payment-options">
+          <label class="payment-card active">
+            <input type="radio" name="paymentMethod" value="UPI / Instant QR" checked />
+            <div>
+              <strong>UPI / Instant QR Code</strong>
+              <span>GPay, PhonePe, Paytm, BHIM</span>
+            </div>
+          </label>
+          <label class="payment-card">
+            <input type="radio" name="paymentMethod" value="Credit / Debit Card" />
+            <div>
+              <strong>Credit / Debit Card</strong>
+              <span>Visa, Mastercard, RuPay</span>
+            </div>
+          </label>
+          <label class="payment-card">
+            <input type="radio" name="paymentMethod" value="Cash on Delivery" />
+            <div>
+              <strong>Cash on Delivery</strong>
+              <span>Pay via cash or UPI at doorstep</span>
+            </div>
+          </label>
+        </div>
+
+        <div class="payment-detail-box" id="upiBox">
+          <div class="qr-preview">
+            <svg width="92" height="92" viewBox="0 0 100 100" aria-label="UPI QR Code">
+              <rect width="100" height="100" fill="#ffffff" rx="8"/>
+              <rect x="10" y="10" width="24" height="24" fill="#111827" rx="3"/><rect x="15" y="15" width="14" height="14" fill="#ffffff"/><rect x="19" y="19" width="6" height="6" fill="#111827"/>
+              <rect x="66" y="10" width="24" height="24" fill="#111827" rx="3"/><rect x="71" y="15" width="14" height="14" fill="#ffffff"/><rect x="75" y="19" width="6" height="6" fill="#111827"/>
+              <rect x="10" y="66" width="24" height="24" fill="#111827" rx="3"/><rect x="15" y="71" width="14" height="14" fill="#ffffff"/><rect x="19" y="75" width="6" height="6" fill="#111827"/>
+              <rect x="42" y="14" width="6" height="6" fill="#111827"/><rect x="52" y="20" width="6" height="12" fill="#111827"/><rect x="42" y="38" width="16" height="16" fill="#6366f1" rx="3"/>
+              <rect x="14" y="44" width="12" height="6" fill="#111827"/><rect x="66" y="44" width="18" height="6" fill="#111827"/><rect x="44" y="68" width="10" height="10" fill="#111827"/><rect x="66" y="66" width="20" height="20" fill="#111827" rx="2"/>
+            </svg>
+            <div>
+              <strong>Scan with any UPI App</strong>
+              <p>UPI ID: <code>aurevei.pay@okaxis</code></p>
+              <small>Instant verification • Zero convenience fee</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="payment-detail-box hidden" id="cardBox">
+          <div class="form-field"><label for="cardNumber">Card Number</label><input type="text" id="cardNumber" maxlength="19" placeholder="4532 8910 2345 6789" /></div>
+          <div class="form-grid-2">
+            <div class="form-field"><label for="cardExpiry">Expiry (MM/YY)</label><input type="text" id="cardExpiry" maxlength="5" placeholder="08/29" /></div>
+            <div class="form-field"><label for="cardCvv">CVV</label><input type="password" id="cardCvv" maxlength="4" placeholder="123" /></div>
+          </div>
+        </div>
+
+        <div class="payment-detail-box hidden" id="codBox">
+          <p>Pay in cash or UPI scan upon delivery. Our courier will call 15 minutes prior to arrival.</p>
+        </div>
+
+        <div class="checkout-footer">
+          <button class="btn btn-outline" id="backToStep1Btn" type="button">← Back</button>
+          <button class="btn btn-primary" type="submit">Place Order (<span id="coTotalStep2">₹0</span>)</button>
+        </div>
+      </form>
+
+      <!-- Step 3: Confirmation & Printable Invoice -->
+      <div id="checkoutStep3" class="checkout-step hidden">
+        <div class="order-success-banner">
+          <div class="success-check">✓</div>
+          <div>
+            <h3>Order Confirmed!</h3>
+            <p>Thank you for shopping with AUREVEI SmartStore. Order ID: <strong id="confirmedOrderId">#ORD-0000</strong></p>
+          </div>
+        </div>
+
+        <div class="invoice-card" id="invoiceReceipt"></div>
+
+        <div class="checkout-footer">
+          <button class="btn btn-outline" id="printInvoiceBtn" type="button">🖨️ Print Invoice</button>
+          <button class="btn btn-outline" id="downloadInvoiceBtn" type="button">⬇ Download Receipt</button>
+          <button class="btn btn-primary" id="continueShoppingBtn" type="button">Continue Shopping</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin PIN Modal -->
+  <div class="modal-backdrop hidden" id="adminPinModal" role="dialog" aria-modal="true" aria-label="Admin Unlock">
+    <div class="modal-dialog modal-sm">
+      <button class="modal-close" id="closeAdminPinBtn" type="button" aria-label="Close">✕</button>
+      <h3>Seller / Admin Access</h3>
+      <p class="muted-text">Enter administrator PIN to manage live inventory, analytics, and orders.</p>
+      <form id="adminPinForm">
+        <div class="form-field">
+          <label for="adminPinInput">Admin PIN</label>
+          <input type="password" id="adminPinInput" required placeholder="Enter PIN" autocomplete="off" />
+          <small class="pin-hint">Evaluator Demo PIN: <code>admin123</code></small>
+        </div>
+        <button class="btn btn-primary btn-full" type="submit">Unlock Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Seller / Admin Dashboard Modal -->
+  <div class="modal-backdrop hidden" id="adminModal" role="dialog" aria-modal="true" aria-label="Admin Dashboard">
+    <div class="modal-dialog modal-xl">
+      <button class="modal-close" id="closeAdminModalBtn" type="button" aria-label="Close dashboard">✕</button>
+      <div class="admin-header">
+        <div>
+          <span class="section-kicker">SELLER COMMAND CENTER</span>
+          <h2>AUREVEI Admin &amp; Inventory Dashboard</h2>
+        </div>
+        <div class="admin-header-actions">
+          <button class="btn btn-outline btn-sm" id="exportCsvBtn" type="button">⬇ Export Orders (CSV)</button>
+          <button class="btn btn-danger-outline btn-sm" id="resetDemoBtn" type="button">↺ Reset Demo Store</button>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card"><span>Total Revenue</span><strong id="kpiRevenue">₹0</strong></div>
+        <div class="kpi-card"><span>Total Orders</span><strong id="kpiOrders">0</strong></div>
+        <div class="kpi-card"><span>Active Products</span><strong id="kpiProducts">0</strong></div>
+        <div class="kpi-card alert"><span>Low-Stock Alerts</span><strong id="kpiLowStock">0</strong></div>
+      </div>
+
+      <!-- Category Sales Bars -->
+      <div class="analytics-panel">
+        <h4>Category Revenue &amp; Catalog Breakdown</h4>
+        <div class="category-bars" id="categorySalesChart"></div>
+      </div>
+
+      <div class="tab-bar">
+        <button class="tab-btn active" id="adminTabInventory" type="button">Inventory &amp; Add Product</button>
+        <button class="tab-btn" id="adminTabOrders" type="button">Order Fulfillment</button>
+      </div>
+
+      <!-- Inventory Panel -->
+      <div id="adminInventoryPanel">
+        <form id="addProductForm" class="add-product-form">
+          <h4>Add New Product to Live Storefront</h4>
+          <div class="form-grid-3">
+            <div class="form-field"><label for="npName">Product Name</label><input type="text" id="npName" required placeholder="e.g. Merino Cashmere Scarf" /></div>
+            <div class="form-field">
+              <label for="npCategory">Category</label>
+              <select id="npCategory">
+                <option value="Men">Men</option>
+                <option value="Women">Women</option>
+                <option value="Footwear">Footwear</option>
+                <option value="Accessories">Accessories</option>
+                <option value="Smart Tech">Smart Tech</option>
+              </select>
+            </div>
+            <div class="form-field"><label for="npStock">Stock Count</label><input type="number" id="npStock" min="0" value="12" required /></div>
+          </div>
+          <div class="form-grid-3">
+            <div class="form-field"><label for="npPrice">Selling Price (₹)</label><input type="number" id="npPrice" min="100" required placeholder="2499" /></div>
+            <div class="form-field"><label for="npOrigPrice">Original Price (₹)</label><input type="number" id="npOrigPrice" min="100" required placeholder="3499" /></div>
+            <div class="form-field"><label for="npSizes">Sizes (comma-separated)</label><input type="text" id="npSizes" value="S, M, L, XL" required /></div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-field"><label for="npImage">Image URL (auto-fallback if blank/broken)</label><input type="url" id="npImage" placeholder="https://images.unsplash.com/..." /></div>
+            <div class="form-field"><label for="npDesc">Description</label><input type="text" id="npDesc" required placeholder="Short luxury product description..." /></div>
+          </div>
+          <button class="btn btn-primary btn-sm" type="submit">+ Publish Product</button>
+        </form>
+
+        <div class="table-scroll">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminInventoryTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Order Fulfillment Panel -->
+      <div id="adminOrdersPanel" class="hidden">
+        <div class="table-scroll">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Fulfillment</th>
+              </tr>
+            </thead>
+            <tbody id="adminOrdersTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Shopping Concierge Chatbot -->
+  <div class="chatbot-widget" id="chatbotWidget">
+    <button class="chatbot-fab" id="chatbotToggle" type="button" aria-label="Open AI Shopping Concierge">
+      <span class="fab-sparkle">✨</span>
+      <span class="fab-label">AI Concierge</span>
+    </button>
+
+    <div class="chatbot-window hidden" id="chatbotWindow" role="region" aria-label="AI Shopping Concierge">
+      <div class="chatbot-header">
+        <div>
+          <strong>AUREVEI AI Concierge</strong>
+          <small>Instant style, gift &amp; order help</small>
+        </div>
+        <button class="icon-btn" id="closeChatbotBtn" type="button" aria-label="Minimize chat">✕</button>
+      </div>
+      <div class="chatbot-messages" id="chatMessages"></div>
+      <div class="chat-quick-prompts" id="chatQuickPrompts">
+        <button type="button" class="quick-prompt-btn" data-prompt="Gifts under ₹2,000">Gifts under ₹2,000</button>
+        <button type="button" class="quick-prompt-btn" data-prompt="Best outfits for men">Best outfits for men</button>
+        <button type="button" class="quick-prompt-btn" data-prompt="Track my order">Track my order</button>
+        <button type="button" class="quick-prompt-btn" data-prompt="Return policy">Return policy</button>
+      </div>
+      <form class="chat-input-form" id="chatForm">
+        <input type="text" id="chatInput" placeholder="Ask for recommendations, gifts, orders..." autocomplete="off" />
+        <button class="btn btn-primary btn-sm" type="submit">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
